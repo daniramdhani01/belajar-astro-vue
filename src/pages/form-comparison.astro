@@ -1,0 +1,463 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <div class="comparison-container">
+    <h1>⚖️ Perbandingan: Form dengan vs tanpa JavaScript</h1>
+    
+    <div class="intro">
+      <p>
+        Astro memberikan Anda <strong>kebebasan memilih</strong> kapan menggunakan JavaScript dan kapan tidak. 
+        Berikut perbandingan lengkap untuk form pendaftaran:
+      </p>
+    </div>
+
+    <div class="comparison-grid">
+      <!-- Zero JS Approach -->
+      <div class="approach-card zero-js">
+        <div class="card-header">
+          <h2>🚀 Zero JavaScript</h2>
+          <span class="badge green">0 KB JS</span>
+        </div>
+        
+        <div class="card-content">
+          <h3>Kapan Menggunakan:</h3>
+          <ul class="pros">
+            <li>✅ Form sederhana (login, kontak, newsletter)</li>
+            <li>✅ Prioritas: kecepatan & SEO</li>
+            <li>✅ Target: semua device (termasuk low-end)</li>
+            <li>✅ Tidak butuh validasi real-time</li>
+            <li>✅ Server-side processing sudah cukup</li>
+          </ul>
+
+          <h3>Kelebihan:</h3>
+          <ul class="pros">
+            <li>⚡ Page load super cepat</li>
+            <li>📱 Bekerja di semua device</li>
+            <li>♿ Accessibility terbaik</li>
+            <li>🔍 SEO optimal</li>
+            <li>🔋 Hemat battery & data</li>
+          </ul>
+
+          <h3>Kekurangan:</h3>
+          <ul class="cons">
+            <li>❌ Halaman refresh saat submit</li>
+            <li>❌ Tidak ada validasi real-time</li>
+            <li>❌ UX kurang smooth</li>
+            <li>❌ Tidak ada loading state</li>
+          </ul>
+
+          <a href="/form-zero-js" class="demo-btn">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- Vue/JS Approach -->
+      <div class="approach-card with-js">
+        <div class="card-header">
+          <h2>⚛️ Dengan JavaScript (Vue)</h2>
+          <span class="badge orange">~76 KB JS</span>
+        </div>
+        
+        <div class="card-content">
+          <h3>Kapan Menggunakan:</h3>
+          <ul class="pros">
+            <li>✅ Form kompleks (multi-step, wizard)</li>
+            <li>✅ Butuh validasi real-time</li>
+            <li>✅ UX interaktif penting</li>
+            <li>✅ Conditional fields</li>
+            <li>✅ Auto-save / draft</li>
+          </ul>
+
+          <h3>Kelebihan:</h3>
+          <ul class="pros">
+            <li>✨ UX lebih smooth (no refresh)</li>
+            <li>✅ Validasi instant</li>
+            <li>🎨 Animasi & transitions</li>
+            <li>⏳ Loading states</li>
+            <li>💾 Client-side state management</li>
+          </ul>
+
+          <h3>Kekurangan:</h3>
+          <ul class="cons">
+            <li>📦 Bundle size lebih besar</li>
+            <li>⏱️ Initial load lebih lambat</li>
+            <li>❌ Tidak bekerja tanpa JS</li>
+            <li>🔋 Lebih boros battery</li>
+          </ul>
+
+          <a href="/form-vue" class="demo-btn">Lihat Demo →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Best Practices -->
+    <div class="best-practices">
+      <h2>💡 Best Practices & Rekomendasi</h2>
+      
+      <div class="practice-grid">
+        <div class="practice-card">
+          <h3>🎯 Untuk Landing Page / Marketing</h3>
+          <p><strong>Gunakan: Zero JS</strong></p>
+          <p>Prioritaskan kecepatan dan SEO. Form sederhana (email newsletter, kontak) tidak butuh JavaScript.</p>
+        </div>
+
+        <div class="practice-card">
+          <h3>🛒 Untuk E-commerce Checkout</h3>
+          <p><strong>Gunakan: Progressive Enhancement</strong></p>
+          <p>Form bekerja tanpa JS, tapi lebih baik dengan JS. Gunakan <code>client:idle</code> atau <code>client:visible</code>.</p>
+        </div>
+
+        <div class="practice-card">
+          <h3>📱 Untuk Dashboard / SaaS App</h3>
+          <p><strong>Gunakan: Full JavaScript</strong></p>
+          <p>UX interaktif lebih penting. User sudah expect aplikasi yang responsive.</p>
+        </div>
+
+        <div class="practice-card">
+          <h3>🌐 Untuk Aplikasi Global</h3>
+          <p><strong>Gunakan: Zero JS atau Progressive</strong></p>
+          <p>Pertimbangkan user dengan koneksi lambat atau device low-end.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Comparison -->
+    <div class="technical-comparison">
+      <h2>📊 Perbandingan Teknis</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Zero JS</th>
+            <th>Dengan Vue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bundle Size</strong></td>
+            <td class="green">0 KB</td>
+            <td class="orange">~76 KB</td>
+          </tr>
+          <tr>
+            <td><strong>Time to Interactive</strong></td>
+            <td class="green">Instant</td>
+            <td class="orange">~200-500ms</td>
+          </tr>
+          <tr>
+            <td><strong>Validasi</strong></td>
+            <td class="orange">Server-side only</td>
+            <td class="green">Real-time</td>
+          </tr>
+          <tr>
+            <td><strong>UX</strong></td>
+            <td class="orange">Page refresh</td>
+            <td class="green">No refresh</td>
+          </tr>
+          <tr>
+            <td><strong>Accessibility</strong></td>
+            <td class="green">Excellent</td>
+            <td class="yellow">Good (jika diimplementasi benar)</td>
+          </tr>
+          <tr>
+            <td><strong>SEO</strong></td>
+            <td class="green">Perfect</td>
+            <td class="green">Good</td>
+          </tr>
+          <tr>
+            <td><strong>Bekerja tanpa JS</strong></td>
+            <td class="green">✅ Ya</td>
+            <td class="red">❌ Tidak</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="conclusion">
+      <h2>🎓 Kesimpulan</h2>
+      <div class="conclusion-content">
+        <p><strong>Tidak ada jawaban "selalu benar"!</strong></p>
+        <p>Pilihan tergantung pada:</p>
+        <ol>
+          <li><strong>Kompleksitas form</strong> - Semakin kompleks, semakin butuh JS</li>
+          <li><strong>Target audience</strong> - Koneksi lambat? Pilih zero JS</li>
+          <li><strong>Business goals</strong> - SEO penting? Zero JS. UX penting? Dengan JS</li>
+          <li><strong>Budget & maintenance</strong> - Zero JS lebih mudah maintain</li>
+        </ol>
+        
+        <div class="tip">
+          <strong>💡 Pro Tip:</strong> Mulai dengan zero JS, tambahkan JavaScript hanya saat benar-benar dibutuhkan. 
+          Ini filosofi "Progressive Enhancement" yang direkomendasikan Astro!
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .comparison-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  h1 {
+    text-align: center;
+    color: #1e293b;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    font-size: 1.125rem;
+    color: #475569;
+  }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .approach-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .zero-js .card-header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+  }
+
+  .with-js .card-header {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .badge.green {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .badge.orange {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .card-content {
+    padding: 1.5rem;
+  }
+
+  .card-content h3 {
+    color: #1e293b;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-content h3:first-child {
+    margin-top: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  ul li {
+    margin-bottom: 0.5rem;
+  }
+
+  .pros li {
+    color: #065f46;
+  }
+
+  .cons li {
+    color: #991b1b;
+  }
+
+  .demo-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .demo-btn:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+
+  .best-practices {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 3rem;
+  }
+
+  .best-practices h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .practice-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+  }
+
+  .practice-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .practice-card p {
+    margin: 0.5rem 0;
+  }
+
+  .practice-card code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  .technical-comparison {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    margin-bottom: 3rem;
+  }
+
+  .technical-comparison h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 2rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background: #f1f5f9;
+  }
+
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  th {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .green {
+    color: #059669;
+    font-weight: 600;
+  }
+
+  .orange {
+    color: #d97706;
+    font-weight: 600;
+  }
+
+  .yellow {
+    color: #ca8a04;
+    font-weight: 600;
+  }
+
+  .red {
+    color: #dc2626;
+    font-weight: 600;
+  }
+
+  .conclusion {
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .conclusion h2 {
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion-content {
+    color: #475569;
+  }
+
+  .conclusion-content ol {
+    margin: 1rem 0;
+  }
+
+  .conclusion-content li {
+    margin-bottom: 0.75rem;
+  }
+
+  .tip {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #dbeafe;
+    border-left: 4px solid #3b82f6;
+    border-radius: 4px;
+    color: #1e40af;
+  }
+
+  @media (max-width: 768px) {
+    .comparison-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
+</style>

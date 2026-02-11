@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Server-side form handling
+let message = '';
+let formData = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const name = data.get('name');
+    const email = data.get('email');
+    const password = data.get('password');
+    
+    // Di sini Anda bisa:
+    // 1. Validasi data
+    // 2. Simpan ke database
+    // 3. Kirim email konfirmasi
+    // 4. Redirect ke halaman sukses
+    
+    formData = { name, email };
+    message = `✅ Pendaftaran berhasil! Selamat datang, ${name}!`;
+    
+    // Contoh validasi sederhana
+    if (!name || !email || !password) {
+      message = '❌ Semua field harus diisi!';
+      formData = null;
+    }
+  } catch (error) {
+    message = '❌ Terjadi kesalahan saat memproses form';
+  }
+}
+---
+
+<Layout>
+  <div class="container">
+    <h1>📝 Form Pendaftaran (ZERO JavaScript)</h1>
+    
+    <div class="info-box">
+      <h3>ℹ️ Tentang Form Ini:</h3>
+      <ul>
+        <li>✅ <strong>0 KB JavaScript</strong> dikirim ke browser</li>
+        <li>✅ Bekerja bahkan jika JavaScript dimatikan</li>
+        <li>✅ Server-side validation & processing</li>
+        <li>✅ SEO friendly & accessible</li>
+        <li>⚡ Instant page load</li>
+      </ul>
+    </div>
+
+    {message && (
+      <div class={message.includes('✅') ? 'success-message' : 'error-message'}>
+        {message}
+      </div>
+    )}
+
+    {formData && (
+      <div class="result-box">
+        <h3>Data yang diterima:</h3>
+        <pre>{JSON.stringify(formData, null, 2)}</pre>
+      </div>
+    )}
+
+    <form method="POST" class="registration-form">
+      <div class="form-group">
+        <label for="name">Nama Lengkap</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          required
+          placeholder="Masukkan nama lengkap"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required
+          placeholder="nama@email.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          required
+          minlength="8"
+          placeholder="Minimal 8 karakter"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Nomor Telepon (Opsional)</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          placeholder="08xx-xxxx-xxxx"
+        />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" name="terms" required />
+          Saya setuju dengan syarat dan ketentuan
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Daftar Sekarang
+      </button>
+    </form>
+
+    <div class="note">
+      <p><strong>💡 Catatan:</strong></p>
+      <p>Form ini menggunakan <code>method="POST"</code> standar HTML. Tidak ada JavaScript yang dijalankan di browser!</p>
+      <p>Validasi dilakukan di server (Astro) dan halaman di-refresh setelah submit.</p>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+  }
+
+  h1 {
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .info-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .info-box h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .info-box ul {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .info-box li {
+    margin-bottom: 0.5rem;
+  }
+
+  .success-message,
+  .error-message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .success-message {
+    background: #d1fae5;
+    color: #065f46;
+    border: 2px solid #10b981;
+  }
+
+  .error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #ef4444;
+  }
+
+  .result-box {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .result-box pre {
+    background: #1e293b;
+    color: #10b981;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  .registration-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  input:required:invalid {
+    border-color: #fca5a5;
+  }
+
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+  }
+
+  .checkbox-group input[type="checkbox"] {
+    margin-right: 0.5rem;
+    width: auto;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .note {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    border-radius: 4px;
+  }
+
+  .note p {
+    margin: 0.5rem 0;
+  }
+
+  code {
+    background: #1e293b;
+    color: #10b981;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+</style>
